@@ -1,1 +1,1 @@
-Welcome to the Larson-Lab-Helpful-Code wiki!
+Welcome to the Larson-Lab-Helpful-Code wiki! Over to the side you will find documentation on how to use all of the code uploaded to this GitHub page. Please feel free to reach out (alexandrammuir@gmail.com) with any questions!
