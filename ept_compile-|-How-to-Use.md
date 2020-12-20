@@ -76,22 +76,21 @@ For example -- the following code chunk looks like this originally:
             [peakamp106, peaklat106] = max(EPdata.data(106, ...
                 samp.min:samp.max, j));
             [peakamp129, peaklat129] = max(EPdata.data(129, ...
-                samp.min:samp.max, j));
+                samp.min:samp.max, j));`
 
- peakamp = mean([peakamp6 peakamp7 peakamp106 peakamp129]);`
+ `peakamp = mean([peakamp6 peakamp7 peakamp106 peakamp129]);`
 
 But changed would look like this:
 
-`[peakamp51, peaklat51] = max(EPdata.data(51, ...
-                samp.min:samp.max, j)); 
-            [peakamp52, peaklat52] = max(EPdata.data(52, ...
-                samp.min:samp.max, j));
-            [peakamp53, peaklat53] = max(EPdata.data(53, ...
-                samp.min:samp.max, j));
-            [peakamp54, peaklat54] = max(EPdata.data(54, ...
-                samp.min:samp.max, j));
-
- peakamp = mean([peakamp51 peakamp52 peakamp53 peakamp54]);`
+`[peakamp51, peaklat51] = max(EPdata.data(51, ...`
+                `samp.min:samp.max, j)); `
+            `[peakamp52, peaklat52] = max(EPdata.data(52, ...`
+                `samp.min:samp.max, j));`
+            `[peakamp53, peaklat53] = max(EPdata.data(53, ...`
+                `samp.min:samp.max, j));`
+            `[peakamp54, peaklat54] = max(EPdata.data(54, ...`
+                `samp.min:samp.max, j));`
+`peakamp = mean([peakamp51 peakamp52 peakamp53 peakamp54]);`
 
 You can add as many electrodes as you need. For example, if we wanted to add 55 and 56 it would look like this:
 
@@ -106,9 +105,8 @@ You can add as many electrodes as you need. For example, if we wanted to add 55 
 [peakamp55, peaklat55] = max(EPdata.data(55, ...
                 samp.min:samp.max, j));
 [peakamp56, peaklat56] = max(EPdata.data(56, ...
-                samp.min:samp.max, j));
-
- peakamp = mean([peakamp51 peakamp52 peakamp53 peakamp54 peakamp55 peakamp56]);`
+                samp.min:samp.max, j));`
+`peakamp = mean([peakamp51 peakamp52 peakamp53 peakamp54 peakamp55 peakamp56]);`
 
 These changes will pull from your electrodes of interest, therefore capturing the correct data.
 
