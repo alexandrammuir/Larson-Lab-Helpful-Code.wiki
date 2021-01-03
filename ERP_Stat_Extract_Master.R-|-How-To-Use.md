@@ -11,15 +11,26 @@ After opening the script in R Studio, there are a couple of variables you need t
 
 `save.path <- "~/Desktop/Intensity_Pe_values_01012020.csv"` is the directory and file name where you want your results saved. It must be a csv.
 
-`which.chan<- "54,55,61,62,78,79"              ##Channels in ROI (NO spaces, SEPARATE by commas)` These are the electrodes you want to extra data from. This will take the mean across electrodes, rather than each electrode separately. 
+`which.chan<- "54,55,61,62,78,79"              ##Channels in ROI (NO spaces, SEPARATE by commas)` These are the electrodes you want to extract data from. This will take the mean across electrodes, rather than each electrode separately. 
 
-`epoch.begin.seg<- -400     ##Beginning of segment (e.g., -400; should ALWAYS be negative)` 
-epoch.end.seg<- 800           ##End of segment (e.g., 800; should ALWAYS be positive)
-startwin.ms<- 200              ##Begining of Adaptive Mean Window in ms
-endwin.ms<- 400            ##End of Adaptive Mean Window in ms
-start.meanwin.ms<- 200       ##Begining of Mean amplitude window in ms
-end.meanwin.ms<- 400         ##End of Mean amplitude windown in ms
-size.adp.ms<- 16              ##How many ms before/after to average around peak
-samp.rate <- 250              ##Sampling rate in Hz (e.g., 250, 500, or 1000)
-which.peak <- "pos"           ##Extract for negative peak (neg) or positive peak (pos)
+`epoch.begin.seg<- -400     ##Beginning of segment (e.g., -400; should ALWAYS be negative)` This is the beginning of your epoch window, as you defined in NetStation. This number should **always** be negative.
 
+`epoch.end.seg<- 800           ##End of segment (e.g., 800; should ALWAYS be positive)` This is the end of your epoch window, as you defined in NetStation. This number should **always** be positive. 
+
+`startwin.ms<- 200              ##Begining of Adaptive Mean Window in ms` This is the beginning of your window of interest for the adaptive mean, meaning where you would like to pull your ERP values from. This should **always** be positive. 
+
+`endwin.ms<- 400            ##End of Adaptive Mean Window in ms` This is the end of your window of interest for the adaptive mean.
+
+`start.meanwin.ms<- 200       ##Begining of Mean amplitude window in ms` This is the beginning of your window for interest for the mean amplitude. 
+
+`end.meanwin.ms<- 400         ##End of Mean amplitude windown in ms` This is the end of your window of interest for the mean amplitude.
+
+`size.adp.ms<- 16              ##How many ms before/after to average around peak` This is the number of milliseconds before and after the peak amplitude which will be averaged over to get the adaptive mean. 
+
+`samp.rate <- 250              ##Sampling rate in Hz (e.g., 250, 500, or 1000)` This is the sampling rate of your data. _Usually_ this will be 250 Hz but there are situations where it will need to be changed.
+
+`which.peak <- "pos"           ##Extract for negative peak (neg) or positive peak (pos)` Is your peak of interest positive (i.e., for the P3 or Pe) or is it negative (i.e., ERN or N2)?
+
+Once you have filled out all of these variables, you should be able to run the entire script. In the console window it will print out an example of the data frame it created, along with printing the csv to the path you defined above. If you are seeing -999 in your console window after the script has been run **the script has failed.** Possible reasons for failure include that the data is not in the path you specified, or more likely, the naming convention if your text files is wrong. If the script is still failing after checking these two things, feel free to reach out and ask someone for help.
+
+Your csv file will reiterate where the data came from and your window of interest at the top. Then, it will list your participants and have mean amplitude, peak amplitude, adaptive mean amplitude, centroid amplitude, and a latency measure. You can now use these values in your statistical analyses.
